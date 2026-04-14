@@ -1,14 +1,6 @@
-# KL UNIVERSITY
+# Global Challenge on the development of Models for Detecting Brain Tumours through the use of GANS
 
-**Department of Computer Science and Engineering**
-
-*Even Semester 2025–2026*
-
-## Brain Tumour Detection Using Generative Adversarial Networks
-
-***Track 4 — GAN Augmentation***
-
-**Global Challenge Project Documentation**
+## Track 4 — GAN Augmentation***
 
 | **Roll Number** | **Name** |
 |---|---|
@@ -96,7 +88,7 @@ When synthetic data is merged with real data, the resulting combined training se
 
 The raw dataset used in this project is the Brain Tumour MRI Dataset sourced from Kaggle. It contains MRI scans of the human brain organised into four classes: Glioma, Meningioma, Pituitary, and Other (normal/no tumour). The dataset is split into Training and Testing directories, with each class occupying a dedicated sub-folder.
 
-## Dataset URL:
+## Dataset URL: https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
 
 ## Data Composition
 
