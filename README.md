@@ -1,15 +1,53 @@
 # Global Challenge on the development of Models for Detecting Brain Tumours through the use of GANS
 
-## Track 4 — GAN Augmentation***
+## Track 4 — GAN Augmentation
 
-| **Roll Number** | **Name** |
-|---|---|
-| 2300090064 | CHENNUPALLI LAXMI VARSHITHA |
-| 2300032303 | MADALA ISHITA SAI |
-| 2300030435 | MOHAMMAD MUSKAN |
-| 2300030747 | YARASI JHANSI |
-| 2300033338 | VASA SWARNA BLESSY |
-| 2300030419 | M.LIKHIL SRI SAI |
+### Team 
+
+<table>
+  <tr>
+    <th>Roll Number</th>
+    <th>Name</th>
+    <th>GitHub</th>
+  </tr>
+
+  <tr>
+    <td>2300090064</td>
+    <td>CHENNUPALLI LAXMI VARSHITHA</td>
+    <td><a href="https://github.com/LaxmiVarshithaCH">LaxmiVarshithaCH</a></td>
+  </tr>
+
+  <tr>
+    <td>2300032303</td>
+    <td>MADALA ISHITA SAI</td>
+    <td><a href="https://github.com/ishitachowdary">ishitachowdary</a></td>
+  </tr>
+
+  <tr>
+    <td>2300030435</td>
+    <td>MOHAMMAD MUSKAN</td>
+    <td><a href="https://github.com/2300030435">2300030435</a></td>
+  </tr>
+
+  <tr>
+    <td>2300030747</td>
+    <td>YARASI JHANSI</td>
+    <td><a href="https://github.com/Jhansi652">Jhansi652</a></td>
+  </tr>
+
+  <tr>
+    <td>2300033338</td>
+    <td>VASA SWARNA BLESSY</td>
+    <td><a href="https://github.com/2300033338">2300033338</a></td>
+  </tr>
+
+  <tr>
+    <td>2300030419</td>
+    <td>M.LIKHIL SRI SAI</td>
+    <td><a href="https://github.com/likhil2300030419">likhil2300030419</a></td>
+  </tr>
+
+</table>
 
 ---
 
@@ -88,7 +126,8 @@ When synthetic data is merged with real data, the resulting combined training se
 
 The raw dataset used in this project is the Brain Tumour MRI Dataset sourced from Kaggle. It contains MRI scans of the human brain organised into four classes: Glioma, Meningioma, Pituitary, and Other (normal/no tumour). The dataset is split into Training and Testing directories, with each class occupying a dedicated sub-folder.
 
-## Dataset URL: https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
+## Dataset URL: 
+https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
 
 ## Data Composition
 
@@ -221,9 +260,10 @@ Rather than training a classifier from scratch (as in the baseline), MobileNetV2
 
 The system is organised as a four-stage pipeline: GAN training, baseline classifier training, GAN-augmented classifier training, and evaluation. Each stage is independently runnable via the `main.py` entry point.
 
-![Architecture Diagram](images/image1.png)
-
-*Figure: Architecture Diagram*
+<p align="center">
+<img width="486" height="300" alt="image" src="https://github.com/user-attachments/assets/44f94e79-5f88-4133-b0d3-d8b4bf1fefd9" />
+</p>
+<p align="center"><i>Figure: Architecture Diagram</i></p>
 
 ## 5.2 Project Directory Structure
 
@@ -347,37 +387,47 @@ The GAN was trained for 200 epochs. Generator and discriminator losses were reco
 
 The generator loss trends negative (Wasserstein convention: more negative = stronger fooling of discriminator). The discriminator loss converges toward zero, consistent with a well-balanced WGAN-GP training dynamic.
 
-![GAN Training Loss Curves](images/image2.png)
-
-*Figure: GAN Training Loss Curves — Generator Loss and Discriminator Loss vs Epoch (200 epochs)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/96a80239-0cbf-43e4-aa88-a56f9654e374" width="486" height="243"/>
+  <br>
+  <b>Figure:</b> GAN Training Loss Curves — Generator Loss and Discriminator Loss vs Epoch (200 epochs)
+</p>
 
 ## 6.2 Generated MRI Samples
 
 Sample grids of generated MRI images were saved every 10 epochs to `outputs/generated_samples/`. Real vs fake comparison grids were saved to `outputs/real_vs_fake/`. Visual quality improves progressively across epochs.
 
-![Generated MRI Samples](images/image3.png)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/129ecc03-df09-4357-9dfd-867317cf7a1d" width="427" height="217"/>
+  <br>
+  <b>Figure:</b> Generated MRI Samples — EMA Generator Output (Epoch 200), 2 rows × 4 columns
+</p>
 
-*Figure: Generated MRI Samples — EMA Generator Output (Epoch 200), 2 rows × 4 columns*
-
-![Real vs Synthetic MRI Comparison Grid](images/image4.png)
-
-*Figure: Real vs Synthetic MRI Comparison Grid — Top Row: Real, Bottom Row: GAN Generated*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/50d43290-428e-4c56-8705-d326c9821589" width="478" height="161"/>
+  <br>
+  <b>Figure:</b> Real vs Synthetic MRI Comparison Grid — Top Row: Real, Bottom Row: GAN Generated
+</p>
 
 ## 6.3 Synthetic Data Filtering Statistics
 
 From 1,500 generated synthetic images, those failing the GradCAM quality filter (score < 0.3 or classifier confidence < 0.75) were discarded. The filtering statistics were saved as `outputs/plots/filtering_stats.png`.
 
-![Synthetic Data Filtering Bar Chart](images/image5.png)
-
-*Figure: Synthetic Data Filtering Bar Chart — Total Generated vs Kept vs Removed*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/38042fff-3317-4c42-b220-4fc938f08c39" width="365" height="256"/>
+  <br>
+  <b>Figure:</b> Synthetic Data Filtering Bar Chart — Total Generated vs Kept vs Removed
+</p>
 
 ## 6.4 GradCAM Explainability
 
 Grad-CAM heatmaps were computed for the first 10 filtered synthetic images and saved to `outputs/gradcam/`. The heatmap highlights the spatial regions that most influenced the classifier's prediction, confirming that filtered images contain diagnostically relevant features.
 
-![GradCAM Heatmap Overlays](images/image6.png)
-
-*Figure: GradCAM Heatmap Overlays on Filtered Synthetic MRI Samples (samples 0–9)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/466e5430-1650-4340-9968-1101e325db5b" width="486" height="206"/>
+  <br>
+  <b>Figure:</b> GradCAM Heatmap Overlays on Filtered Synthetic MRI Samples (samples 0–9)
+</p>
 
 ## 6.5 Baseline Classifier Training
 
@@ -390,9 +440,11 @@ The baseline classifier was trained on real MRI data only. Training logs were wr
 | 10 | 0.1302 | 96.16 % |
 | 13 (best) | 0.1344 | 97.05 % |
 
-![Baseline Classifier Training Curves](images/image7.png)
-
-*Figure: Baseline Classifier — Training and Validation Loss and Accuracy Curves (13 epochs)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/caeb2848-30c5-4ffb-8584-732b53fcfe09" width="486" height="195"/>
+  <br>
+  <b>Figure:</b> Baseline Classifier — Training and Validation Loss and Accuracy Curves (13 epochs)
+</p>
 
 ## 6.6 Augmented Classifier Training
 
@@ -405,9 +457,11 @@ The augmented classifier was trained on real data combined with GradCAM-filtered
 | 8 | 0.1199 | 96.61 % |
 | 12 (best) | 0.1193 | 98.33 % |
 
-![Augmented Classifier Training Curves](images/image8.png)
-
-*Figure: Augmented Classifier — Training and Validation Loss and Accuracy Curves (12 epochs)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cc307a8d-5db3-415f-a059-cb97355005ce" width="486" height="195"/>
+  <br>
+  <b>Figure:</b> Augmented Classifier — Training and Validation Loss and Accuracy Curves (12 epochs)
+</p>
 
 ## 6.7 Accuracy Comparison
 
@@ -416,17 +470,23 @@ The augmented classifier was trained on real data combined with GradCAM-filtered
 | Baseline (real data only) | 96.16 % | MobileNetV2, 13 epochs |
 | GAN Augmented | 98.33 % | GradCAM-filtered synthetic data, +2.17 pp |
 
-![Accuracy Comparison Bar Chart](images/image9.png)
-
-*Figure: Accuracy Comparison Bar Chart — Baseline (96.16%) vs Augmented (98.33%)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/acbedb4d-f89b-454b-936b-739ff961fa21" width="447" height="203"/>
+  <br>
+  <b>Figure:</b> Accuracy Comparison Bar Chart — Baseline (96.16%) vs Augmented (98.33%)
+</p>
 
 ## 6.8 Confusion Matrices
 
 | Baseline Classifier | Augmented Classifier |
 |---|---|
-| ![Confusion Matrix Baseline](images/image10.png) | ![Confusion Matrix Augmented](images/image11.png) |
-
-*Figure: Confusion Matrix — Baseline Classifier (left) and Augmented Classifier (right)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/113275ef-7bdb-4582-9de2-991e1ffd084d" width="220"/>
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/13bbd578-7050-4bd0-ad13-03b6aa9e4ecc" width="220"/>
+  <br><br>
+  <i>Figure:</i> Confusion Matrix — Baseline Classifier (left) and Augmented Classifier (right)
+</p>
 
 ## 6.9 GAN Quality Metrics
 
@@ -437,9 +497,11 @@ FID and FS scores were computed by extracting InceptionV3 features from 1,000 re
 | FID Score | 15.03 | Lower = better quality; < 30 is considered good |
 | FS Score | 0.944 | Higher = better feature similarity; max = 1.0 |
 
-![FID and FS Score Bar Chart](images/image12.png)
-
-*Figure: FID and FS Score Bar Chart — GAN Quality Metrics*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4c4d10f4-84ef-4dbe-9cef-71963de91bc5" width="256" height="188"/>
+  <br>
+  <b>Figure:</b> FID and FS Score Bar Chart — GAN Quality Metrics
+</p>
 
 ---
 
@@ -451,25 +513,31 @@ The project is deployed as an interactive Streamlit web application (`app/stream
 
 Users upload one or more MRI images (JPG/PNG). Each image is converted to grayscale, resized to 160×160, normalised to [0, 1], and passed through the augmented classifier. The predicted tumour class and confidence score are displayed below each image. Multiple files can be processed in a single upload session. A CSV report of all predictions is available for download.
 
-![Streamlit App — Prediction Tab](images/image13.png)
-
-*Figure: Streamlit App — Prediction Tab: MRI Upload, Classification Result, Confidence Score*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/49178132-0836-45a0-a1a9-4252d6791364" width="486" height="316"/>
+  <br>
+  <b>Figure:</b> Streamlit App — Prediction Tab: MRI Upload, Classification Result, Confidence Score
+</p>
 
 ## Tab 2 — Explainability (Grad-CAM)
 
 For each uploaded MRI, the original image is shown alongside its Grad-CAM activation map. The heatmap is computed by taking the gradient of the top predicted class score with respect to the input tensor, reducing along the channel axis, normalising to [0, 1], and overlaying in a jet colourmap at 40% opacity. This shows which image regions drove the classification decision.
 
-![Streamlit App — Explainability Tab](images/image14.png)
-
-*Figure: Streamlit App — Explainability Tab: Original MRI (left) and Grad-CAM Overlay (right)*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/05f2ad2c-f627-4054-b97b-dd2cd130503c" width="486" height="316"/>
+  <br>
+  <b>Figure:</b> Streamlit App — Explainability Tab: Original MRI (left) and Grad-CAM Overlay (right)
+</p>
 
 ## Tab 3 — Synthetic Data Generation
 
 Users select a tumour class and a sample count (4–32). The EMA generator produces images conditioned on the selected class from randomly sampled 128-dimensional noise vectors. Each generated image is shown alongside its own Grad-CAM overlay computed from the classifier. A ZIP archive of all generated images is available for download.
 
-![Streamlit App — Synthetic Data Tab](images/image15.png)
-
-*Figure: Streamlit App — Synthetic Data Tab: Generated MRI Images with Grad-CAM Overlays*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/75a266c9-975b-4cbf-add3-5bc81c607769" width="486" height="316"/>
+  <br>
+  <b>Figure:</b> Streamlit App — Synthetic Data Tab: Generated MRI Images with Grad-CAM Overlays
+</p>
 
 ## Tab 4 — Performance Dashboard
 
@@ -477,9 +545,13 @@ An interactive accuracy comparison chart (Plotly bar chart, zoomed Y-axis) shows
 
 | Accuracy Chart | Confusion Matrix |
 |---|---|
-| ![Performance Tab — Accuracy](images/image16.png) | ![Performance Tab — Confusion Matrix](images/image17.png) |
-
-*Figure: Streamlit App — Performance Tab: Accuracy Bar Chart, Confusion Matrix, FID/FS Cards*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/85634076-e39e-4686-8947-dfb93a48a787" width="260"/>
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/785d56f3-3478-4dae-b82e-d29afdbb27f6" width="260"/>
+  <br><br>
+  <i>Figure:</i> Streamlit App — Performance Tab: Accuracy Bar Chart, Confusion Matrix, FID/FS Cards
+</p>
 
 ---
 
